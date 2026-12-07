@@ -265,29 +265,29 @@ MON_PAL = {"O": G, "C": "#1d2b22", "F": "#06120b", "T": G, "K": G2}
 
 # ── static assets ────────────────────────────────────────────────────────
 def hero():
-    w, h = 1200, 480
-    sx, sy, sw, sh = 40, 32, 1120, 372
+    w, h = 800, 500
+    sx, sy, sw, sh = 32, 28, 736, 392
     cyc = 14.0
     out = [svg_open(w, h, "VINCE-OS boot screen. Vince, full-stack developer. Consistency.")]
-    extra = (f'<clipPath id="scr"><rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" rx="30"/></clipPath>'
+    extra = (f'<clipPath id="scr"><rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" rx="26"/></clipPath>'
              '<linearGradient id="bez" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c302d"/>'
              '<stop offset="1" stop-color="#161917"/></linearGradient>'
              '<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".07"/>'
              '<stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>')
     boot = [
         ("> MEMORY TEST", "640K OK"),
-        ("> LOADING TS GO PY DART SWIFT", "OK"),
-        ("> MOUNTING WEB / MOBILE / DESKTOP", "OK"),
+        ("> LOADING TS GO PY DART", "OK"),
+        ("> MOUNTING WEB / MOBILE", "OK"),
     ]
-    k = 2
-    clips = []
-    lines = []
+    k = 3
+    clips, lines = [], []
     t = 0.3
+    lx = 64
     for i, (lab, val) in enumerate(boot):
-        s = leader(lab, val, 46)
-        lx, ly = 84, 96 + i * 26
+        s = leader(lab, val, 34)
+        ly = 82 + i * 32
         full = tw(s, k) + 4
-        step = 0.022
+        step = 0.025
         kt, vals = ["0"], ["0"]
         for c in range(1, len(s) + 1):
             kt.append(f"{(t + (c - 1) * step) / cyc:.5f}")
@@ -306,58 +306,57 @@ def hero():
         return (f'<g>{inner}<animate attributeName="opacity" calcMode="discrete" values="0;1" '
                 f'keyTimes="0;{at / cyc:.4f}" dur="{cyc}s" repeatCount="indefinite"/></g>')
 
-    # bezel
-    out.append(f'<rect x="4" y="4" width="{w - 8}" height="{h - 8}" rx="38" fill="url(#bez)" stroke="#3c433e" stroke-width="2"/>')
-    out.append(f'<rect x="{sx - 10}" y="{sy - 10}" width="{sw + 20}" height="{sh + 20}" rx="36" fill="#080a09"/>')
+    out.append(f'<rect x="4" y="4" width="{w - 8}" height="{h - 8}" rx="34" fill="url(#bez)" stroke="#3c433e" stroke-width="2"/>')
+    out.append(f'<rect x="{sx - 9}" y="{sy - 9}" width="{sw + 18}" height="{sh + 18}" rx="32" fill="#080a09"/>')
     out.append('<g clip-path="url(#scr)">')
     out.append(f'<rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" fill="url(#phos)"/>')
     rnd = random.Random(7361)
-    for _ in range(46):
+    for _ in range(34):
         x = rnd.randint(sx + 10, sx + sw - 10)
         y = rnd.randint(sy + 10, sy + sh - 10)
-        s = rnd.choice((2, 2, 3, 4))
+        s = rnd.choice((2, 3, 3, 4))
         col = rnd.choice((G, G, C, W))
         lo, hi = rnd.uniform(.05, .2), rnd.uniform(.35, .8)
         out.append(f'<rect x="{x}" y="{y}" width="{s}" height="{s}" fill="{col}" opacity="{hi:.2f}">'
                    f'<animate attributeName="opacity" values="{hi:.2f};{lo:.2f};{hi:.2f}" dur="{rnd.uniform(1.5, 4.5):.1f}s" '
                    f'begin="-{rnd.uniform(0, 4):.1f}s" repeatCount="indefinite"/></rect>')
-    body = []
-    body.append(text("VINCE-OS BIOS V1.0   (C) 2023   VINCE77361", 84, 62, 2, G2))
+    body = [text("VINCE-OS BIOS V1.0  (C) 2023", lx, 52, 2, G2)]
     body.extend(lines)
-    title = text("VINCE", 92, 192, 14, G2) + text("VINCE", 84, 184, 14, G, 'filter="url(#glow)"')
+    title = text("VINCE", lx + 7, 196, 14, G2) + text("VINCE", lx, 189, 14, G, 'filter="url(#glow)"')
     body.append(appear(t + 0.1, title))
     tag = "CONSISTENCY."
-    tag_el = text(tag, 84, 306, 4, A, 'filter="url(#glow)"')
-    cur = (f'<rect x="{84 + tw(tag, 4) + 14}" y="306" width="18" height="28" fill="{A}" shape-rendering="crispEdges">'
+    tag_el = text(tag, lx, 308, 5, A, 'filter="url(#glow)"')
+    cur = (f'<rect x="{lx + tw(tag, 5) + 14}" y="308" width="22" height="35" fill="{A}" shape-rendering="crispEdges">'
            f'{blink(1.0)}</rect>')
     body.append(appear(t + 0.5, tag_el + cur))
-    body.append(appear(t + 0.9, text("FULL-STACK DEVELOPER  /  WEB  MOBILE  DESKTOP", 84, 352, 2, C)))
+    body.append(appear(t + 0.9, text("FULL-STACK DEV", lx, 370, 3, C)))
     ps = "^ PRESS START"
-    body.append(appear(t + 1.3, f'<g>{text(ps, sx + sw - 48 - tw(ps, 3), 350, 3, P, "filter=\"url(#glow)\"")}{blink(1.0)}</g>'))
+    body.append(appear(t + 1.3, f'<g>{text(ps, sx + sw - 32 - tw(ps, 3), 370, 3, P, "filter=\"url(#glow)\"")}{blink(1.0)}</g>'))
     flop = sprite(FLOPPY, FLOPPY_PAL, 0, 0, 10)
-    body.append(f'<g transform="translate(905 120)">{flop}<animateTransform attributeName="transform" type="translate" '
-                f'values="905 120;905 110" calcMode="discrete" dur="1.4s" repeatCount="indefinite"/></g>')
+    fx, fy = sx + sw - 32 - 140, 176
+    body.append(f'<g transform="translate({fx} {fy})">{flop}<animateTransform attributeName="transform" type="translate" '
+                f'values="{fx} {fy};{fx} {fy - 10}" calcMode="discrete" dur="1.4s" repeatCount="indefinite"/></g>')
     out.append(f'<g>{"".join(body)}<animate attributeName="opacity" values="1;1;.92;1;1;.96;1" dur="5s" repeatCount="indefinite"/></g>')
     out.append(crt_overlay(sx, sy, sw, sh, 6))
     out.append(f'<rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" fill="url(#glass)"/>')
     out.append("</g>")
-    # bottom bezel details
-    out.append(f'<circle cx="84" cy="442" r="6" fill="{G}"><animate attributeName="opacity" values="1;.35;1" dur="2.4s" repeatCount="indefinite"/></circle>')
-    out.append(text("POWER", 102, 436, 2, "#59625b"))
-    out.append(text("VINCE-OS 1200", 520, 436, 2, "#59625b"))
-    for i in range(10):
-        out.append(f'<rect x="{900 + i * 18}" y="430" width="8" height="24" rx="3" fill="#0d0f0e"/>')
-    out.append('<circle cx="1112" cy="442" r="11" fill="#0d0f0e" stroke="#3c433e" stroke-width="2"/>')
+    by = 458
+    out.append(f'<circle cx="64" cy="{by}" r="7" fill="{G}"><animate attributeName="opacity" values="1;.35;1" dur="2.4s" repeatCount="indefinite"/></circle>')
+    out.append(text("POWER", 84, by - 10, 3, "#59625b"))
+    for i in range(8):
+        out.append(f'<rect x="{560 + i * 18}" y="{by - 14}" width="8" height="28" rx="3" fill="#0d0f0e"/>')
+    out.append(f'<circle cx="736" cy="{by}" r="12" fill="#0d0f0e" stroke="#3c433e" stroke-width="2"/>')
     out.append("</svg>")
     return "".join(out)
 
 
 def player():
-    w, h = 1200, 480
+    w = 800
     b = []
-    b.append(pixel_frame(40, 96, 200, 184, 3, GD))
-    b.append(sprite(MONITOR, MON_PAL, 60, 112, 10))
-    b.append(f'<rect x="120" y="162" width="30" height="10" fill="{G}" shape-rendering="crispEdges">{blink(0.9)}</rect>')
+    b.append(pixel_frame(32, 92, 160, 160, 3, GD))
+    b.append(sprite(MONITOR, MON_PAL, 48, 108, 8))
+    b.append(f'<rect x="96" y="148" width="24" height="8" fill="{G}" shape-rendering="crispEdges">{blink(0.9)}</rect>')
+    b.append(text("P1", w - 32 - tw("P1", 3), 92, 3, P))
     fields = [
         ("NAME", "VINCE", A),
         ("CLASS", "FULL-STACK DEV", G),
@@ -365,26 +364,26 @@ def player():
         ("SINCE", "2023", G),
         ("STATUS", "SHIPPING DAILY", C),
     ]
+    fx = 216
     for i, (lab, val, col) in enumerate(fields):
-        y = 104 + i * 36
-        b.append(text(lab, 280, y, 3, G2))
-        dots = "." * (14 - len(lab))
-        b.append(text(dots, 280 + tw(lab + " ", 3), y, 3, GD))
-        b.append(text(val, 280 + 15 * 18, y, 3, col, 'filter="url(#glow)"'))
-    b.append(text("P1", 1100, 104, 3, P))
-    b.append(f'<g>{text("READY", 1058, 140, 2, G)}{blink(1.6)}</g>')
-    boxes = [
-        ("WEB", ["NEXT.JS   REACT", "NESTJS   EXPRESS", "FASTAPI   FIBER"]),
-        ("MOBILE", ["FLUTTER", "REACT NATIVE   EXPO", "SWIFTUI"]),
-        ("DESKTOP", ["TAURI", "SWIFTUI (MACOS)", "GO TOOLING"]),
+        y = 96 + i * 32
+        b.append(text(lab, fx, y, 3, G2))
+        b.append(text("." * (8 - len(lab)), fx + tw(lab + " ", 3), y, 3, GD))
+        b.append(text(val, fx + 9 * 18, y, 3, col, 'filter="url(#glow)"'))
+    rows = [
+        ("WEB", ["NEXT.JS  REACT  NESTJS", "EXPRESS  FASTAPI  FIBER"]),
+        ("MOBILE", ["FLUTTER  REACT NATIVE", "EXPO  SWIFTUI"]),
+        ("DESKTOP", ["TAURI  SWIFTUI (MACOS)", "GO TOOLING"]),
     ]
-    for i, (t, items) in enumerate(boxes):
-        x, y = 40 + i * 380, 304
-        b.append(pixel_frame(x, y, 360, 144, 3, GD))
-        b.append(text("^", x + 20, y + 20, 3, P))
-        b.append(text(t, x + 46, y + 20, 3, A))
+    y = 276
+    for name, items in rows:
+        b.append(pixel_frame(32, y, w - 64, 92, 3, GD))
+        b.append(text("^", 52, y + 22, 3, P))
+        b.append(text(name, 78, y + 22, 3, A))
         for j, it in enumerate(items):
-            b.append(text(it, x + 22, y + 64 + j * 26, 2, G))
+            b.append(text(it, 236, y + 20 + j * 32, 3, G))
+        y += 104
+    h = y + 20
     alt = ("Player sheet. Name: Vince. Class: full-stack developer. Motto: consistency. Since 2023. "
            "Web: Next.js, React, NestJS, Express, FastAPI, Fiber. Mobile: Flutter, React Native, Expo, SwiftUI. "
            "Desktop: Tauri, SwiftUI for macOS, Go tooling.")
@@ -418,41 +417,43 @@ def load_icon(path, prefix):
 
 
 def inventory(icons_dir, fiber_svg):
-    w, h = 1200, 560
-    slot, gap_x, gap_y, x0, y0 = 76, 16, 18, 236, 98
+    w = 800
+    slot, gap = 64, 12
+    x0 = 48
     b, cursor_xy, names = [], [], []
     idx = 0
-    for r, (row, items) in enumerate(INVENTORY):
-        ry = y0 + r * (slot + gap_y)
-        b.append(text(row, 48, ry + 28, 3, A))
-        b.append(text(f"{len(items):02d}", 160, ry + 31, 2, GD))
+    y = 92
+    for row, items in INVENTORY:
+        b.append(text(row, x0, y, 3, A))
+        b.append(text(f"{len(items):02d}", x0 + tw(row, 3) + 16, y, 3, G2))
+        ry = y + 34
         for c, (key, name) in enumerate(items):
-            x = x0 + c * (slot + gap_x)
+            x = x0 + c * (slot + gap)
             b.append(f'<rect x="{x + 3}" y="{ry + 3}" width="{slot - 6}" height="{slot - 6}" fill="#0a150e"/>')
             b.append(pixel_frame(x, ry, slot, slot, 3, GD))
             path = fiber_svg if key == "fiber" else os.path.join(icons_dir, f"{key}.svg")
             vb, inner = load_icon(path, f"i{idx}_")
-            b.append(f'<svg x="{x + 12}" y="{ry + 12}" width="52" height="52" viewBox="{vb}">{inner}</svg>')
-            cursor_xy.append((x - 7, ry - 7))
+            b.append(f'<svg x="{x + 10}" y="{ry + 10}" width="44" height="44" viewBox="{vb}">{inner}</svg>')
+            cursor_xy.append((x - 6, ry - 6))
             names.append(name)
             idx += 1
+        y = ry + slot + 26
     N = len(names)
     dur = N * 0.55
-    xs = ";".join(str(p[0]) for p in cursor_xy)
-    ys = ";".join(str(p[1]) for p in cursor_xy)
-    cur = pixel_frame(0, 0, slot + 14, slot + 14, 4, A)
+    cur = pixel_frame(0, 0, slot + 12, slot + 12, 4, A)
     b.append(f'<g transform="translate({cursor_xy[0][0]} {cursor_xy[0][1]})">{cur}'
              f'<animateTransform attributeName="transform" type="translate" calcMode="discrete" '
-             f'values="{";".join(f"{x} {y}" for x, y in cursor_xy)}" dur="{dur:g}s" repeatCount="indefinite"/></g>')
-    ly = h - 66
+             f'values="{";".join(f"{x} {yy}" for x, yy in cursor_xy)}" dur="{dur:g}s" repeatCount="indefinite"/></g>')
+    ly = y + 14
     b.append(f'<rect x="24" y="{ly - 18}" width="{w - 48}" height="2" fill="{GD}"/>')
-    b.append(text("> SELECTED:", 48, ly, 3, G2))
+    b.append(text(">", x0, ly, 3, G2))
     for i, name in enumerate(names):
         vals = ";".join("1" if j == i else "0" for j in range(N))
-        b.append(f'<g opacity="{1 if i == 0 else 0}">{text(name, 48 + tw("> SELECTED: ", 3) + 6, ly, 3, A, "filter=\"url(#glow)\"")}'
+        b.append(f'<g opacity="{1 if i == 0 else 0}">{text(name, x0 + 30, ly, 3, A, "filter=\"url(#glow)\"")}'
                  f'<animate attributeName="opacity" calcMode="discrete" values="{vals}" dur="{dur:g}s" repeatCount="indefinite"/></g>')
-    cnt = f"ITEMS {N:02d}/{N:02d}"
+    cnt = f"{N:02d}/{N:02d}"
     b.append(text(cnt, w - 48 - tw(cnt, 3), ly, 3, G))
+    h = ly + 60
     alt = "Inventory (tech stack). " + "; ".join(f"{row}: " + ", ".join(nm for _, nm in items) for row, items in INVENTORY)
     return panel(w, h, "02", "INVENTORY", "".join(b), alt)
 
@@ -474,23 +475,24 @@ def button(label, alt):
 
 
 def footer():
-    w, h = 1200, 300
+    w, h = 800, 300
     b = []
-    t1 = "THANKS FOR PLAYING!"
-    b.append(text(t1, (w - tw(t1, 6)) // 2, 34, 6, G, 'filter="url(#glow)"'))
-    t2 = "INSERT COIN TO CONTINUE"
-    b.append(f'<g>{text(t2, (w - tw(t2, 3)) // 2, 118, 3, A)}{blink(1.1)}</g>')
+    t1 = "THANKS FOR"
+    t1b = "PLAYING!"
+    b.append(text(t1, (w - tw(t1, 7)) // 2, 34, 7, G, 'filter="url(#glow)"'))
+    b.append(text(t1b, (w - tw(t1b, 7)) // 2, 94, 7, G, 'filter="url(#glow)"'))
+    t2 = "INSERT COIN"
+    b.append(f'<g>{text(t2, (w - tw(t2, 4)) // 2, 170, 4, A)}{blink(1.1)}</g>')
     t3 = "CONTINUE? "
-    full = tw(t3 + "9", 4)
-    x = (w - full) // 2
-    b.append(text(t3, x, 168, 4, P))
+    x = (w - tw(t3 + "9", 4)) // 2
+    b.append(text(t3, x, 214, 4, P))
     dx = x + len(t3) * 24
     for i, d in enumerate("9876543210"):
         vals = ";".join("1" if j == i else "0" for j in range(10))
-        b.append(f'<g opacity="{1 if i == 0 else 0}">{text(d, dx, 168, 4, P, "filter=\"url(#glow)\"")}'
+        b.append(f'<g opacity="{1 if i == 0 else 0}">{text(d, dx, 214, 4, P, "filter=\"url(#glow)\"")}'
                  f'<animate attributeName="opacity" calcMode="discrete" values="{vals}" dur="10s" repeatCount="indefinite"/></g>')
     hearts = "$ $ $ $ $"
-    b.append(text(hearts, (w - tw(hearts, 3)) // 2, 236, 3, P))
+    b.append(text(hearts, (w - tw(hearts, 3)) // 2, 256, 3, P))
     svg = [svg_open(w, h, "Thanks for playing! Insert coin to continue."), defs(notched_clip("pc", w, h))]
     svg.append('<g clip-path="url(#pc)">')
     svg.append(f'<rect width="{w}" height="{h}" fill="url(#phos)"/>')
@@ -559,60 +561,73 @@ def fetch(user, token):
 
 
 def scoreboard(d):
-    w, h = 1200, 640
+    w = 800
     b = []
+    x0 = 48
     rows = [
         ("CONTRIBUTIONS", d["contrib"]), ("CURRENT STREAK", d["streak"]), ("LONGEST STREAK", d["best"]),
         ("COMMITS", d["commits"]), ("PULL REQUESTS", d["prs"]), ("PUBLIC REPOS", d["repos"]),
         ("STARS EARNED", d["stars"]),
     ]
-    b.append(text("RANK  STAT", 48, 96, 2, GD))
-    b.append(text("SCORE", 48 + 26 * 18, 96, 2, GD))
+    sc_x = w - 48 - tw("000000", 3)
+    b.append(text("RANK", x0, 92, 3, G2))
+    b.append(text("SCORE", w - 48 - tw("SCORE", 3), 92, 3, G2))
     for i, (lab, val) in enumerate(rows):
-        y = 124 + i * 38
+        y = 130 + i * 36
         rank = ["1ST", "2ND", "3RD", "4TH", "5TH", "6TH", "7TH"][i]
-        b.append(text(rank, 48, y, 3, P if i == 0 else G2))
-        b.append(text(leader(lab, "", 20).rstrip(), 48 + 5 * 18, y, 3, G))
-        b.append(text(f"{val:06d}", 48 + 5 * 18 + 21 * 18, y, 3, A, 'filter="url(#glow)"'))
-    lx = 690
-    b.append(text("TOP LANGUAGES", lx, 96, 2, GD))
+        b.append(text(rank, x0, y, 3, P if i == 0 else G2))
+        lab_x = x0 + 5 * 18
+        b.append(text(lab, lab_x, y, 3, G))
+        dots_x = lab_x + tw(lab + " ", 3)
+        nd = max(2, (sc_x - 18 - dots_x) // 18)
+        b.append(text("." * nd, dots_x, y, 3, GD))
+        b.append(text(f"{val:06d}", sc_x, y, 3, A, 'filter="url(#glow)"'))
+    y = 130 + 7 * 36 + 12
+    b.append(f'<rect x="24" y="{y}" width="{w - 48}" height="2" fill="{GD}"/>')
+    y += 24
+    b.append(text("TOP LANGUAGES", x0, y, 3, G2))
+    y += 38
     for i, (name, pct) in enumerate(d["langs"]):
-        y = 128 + i * 48
-        b.append(text(name[:10], lx, y + 4, 2, G))
+        b.append(text(name[:10], x0, y + 2, 3, G))
         blocks = 14
         lit = max(1, round(pct / 100 * blocks))
+        bx = x0 + 11 * 18 + 8
         for j in range(blocks):
             col = A if j < lit else "#10241a"
-            b.append(f'<rect x="{lx + 136 + j * 20}" y="{y}" width="16" height="20" fill="{col}" shape-rendering="crispEdges"/>')
+            b.append(f'<rect x="{bx + j * 22}" y="{y}" width="18" height="24" fill="{col}" shape-rendering="crispEdges"/>')
         p = f"{pct:.0f}%" if pct >= 1 else "<1%"
-        b.append(text(p, w - 48 - tw(p, 2), y + 4, 2, A))
-    # contribution calendar
-    cy = 418
-    b.append(f'<rect x="24" y="{cy - 22}" width="{w - 48}" height="2" fill="{GD}"/>')
-    b.append(text("LAST 12 MONTHS", 48, cy - 8 + 4, 2, GD))
+        b.append(text(p, w - 48 - tw(p, 3), y + 2, 3, A))
+        y += 40
+    y += 4
+    b.append(f'<rect x="24" y="{y}" width="{w - 48}" height="2" fill="{GD}"/>')
+    y += 24
+    b.append(text("LAST 12 MONTHS", x0, y, 3, G2))
     weeks = d["weeks"][-53:]
     mx = max([c for wk in weeks for c in wk] + [1])
     pal = ["#0f1d14", "#124a2a", "#1c7a42", "#27b35e", G]
-    cell, gap = 16, 4
-    gx = (w - (len(weeks) * (cell + gap) - gap)) // 2
-    gy = cy + 22
+    cell, gap = 10, 3
+    gw = len(weeks) * (cell + gap) - gap
+    gx = (w - gw) // 2
+    gy = y + 38
     cells = []
     for wi, wk in enumerate(weeks):
         for di, c in enumerate(wk):
             lvl = 0 if c == 0 else (1 if c / mx <= .25 else 2 if c / mx <= .5 else 3 if c / mx <= .75 else 4)
             cells.append(f'<rect x="{gx + wi * (cell + gap)}" y="{gy + di * (cell + gap)}" width="{cell}" height="{cell}" fill="{pal[lvl]}"/>')
-    gw = len(weeks) * (cell + gap)
     b.append(f'<clipPath id="wipe"><rect x="{gx - 2}" y="{gy - 2}" height="{7 * (cell + gap) + 4}" width="{gw + 4}">'
              f'<animate attributeName="width" values="0;{gw + 4}" dur="1.8s" fill="freeze"/></rect></clipPath>')
     b.append(f'<g clip-path="url(#wipe)" shape-rendering="crispEdges">{"".join(cells)}</g>')
-    fy = gy + 7 * (cell + gap) + 12
-    b.append(text(f"UPDATED {d['updated']}", gx, fy, 2, GD))
-    lg = "LESS"
-    lx2 = gx + gw - 4 - (tw("LESS", 2) + 12 + 5 * 20 + 8 + tw("MORE", 2))
-    b.append(text(lg, lx2, fy, 2, GD))
+    fy = gy + 7 * (cell + gap) + 18
+    b.append(text(d["updated"], x0, fy, 3, G2))
+    lg, mr = "LESS", "MORE"
+    sq = 16
+    lw = tw(lg, 3) + 10 + 5 * (sq + 4) + 6 + tw(mr, 3)
+    lx2 = w - 48 - lw
+    b.append(text(lg, lx2, fy, 3, G2))
     for i, col in enumerate(pal):
-        b.append(f'<rect x="{lx2 + tw(lg, 2) + 12 + i * 20}" y="{fy - 1}" width="16" height="16" fill="{col}"/>')
-    b.append(text("MORE", lx2 + tw(lg, 2) + 12 + 5 * 20 + 8, fy, 2, GD))
+        b.append(f'<rect x="{lx2 + tw(lg, 3) + 10 + i * (sq + 4)}" y="{fy + 2}" width="{sq}" height="{sq}" fill="{col}"/>')
+    b.append(text(mr, lx2 + tw(lg, 3) + 10 + 5 * (sq + 4) + 6, fy, 3, G2))
+    h = fy + 60
     alt = (f"High scores. Contributions in the last year: {d['contrib']}. Current streak: {d['streak']} days. "
            f"Longest streak: {d['best']} days. Commits: {d['commits']}. Pull requests: {d['prs']}. "
            f"Public repos: {d['repos']}. Stars: {d['stars']}. Top languages: "
@@ -621,28 +636,25 @@ def scoreboard(d):
 
 
 def quest(snake_path):
-    w = 1200
+    w = 800
     b = []
-    inner_h = 0
     if snake_path and os.path.exists(snake_path):
         s = open(snake_path, encoding="utf-8").read()
         m = re.search(r"<svg\b([^>]*)>", s)
-        attrs = m.group(1)
-        vb = re.search(r'viewBox="([^"]+)"', attrs).group(1)
+        vb = re.search(r'viewBox="([^"]+)"', m.group(1)).group(1)
         vx, vy, vw, vh = (float(v) for v in vb.split())
         inner = s[m.end():s.rstrip().rfind("</svg>")]
-        tw_ = 1100
+        tw_ = 736
         inner_h = round(tw_ * vh / vw)
-        b.append(f'<svg x="{(w - tw_) // 2}" y="96" width="{tw_}" height="{inner_h}" viewBox="{vb}">{inner}</svg>')
+        b.append(f'<svg x="{(w - tw_) // 2}" y="88" width="{tw_}" height="{inner_h}" viewBox="{vb}">{inner}</svg>')
     else:
-        inner_h = 160
+        inner_h = 140
         msg = "NO SIGNAL"
-        b.append(f'<g>{text(msg, (w - tw(msg, 5)) // 2, 150, 5, GD)}{blink(1.2)}</g>')
-    h = 96 + inner_h + 70
-    q = "QUEST: EAT EVERY COMMIT"
-    b.append(text(q, 48, h - 54, 2, G2))
+        b.append(f'<g>{text(msg, (w - tw(msg, 5)) // 2, 140, 5, GD)}{blink(1.2)}</g>')
+    h = 88 + inner_h + 70
+    b.append(text("EAT EVERY COMMIT", 48, h - 56, 3, G2))
     lv = "STAGE 01"
-    b.append(text(lv, w - 48 - tw(lv, 2), h - 54, 2, A))
+    b.append(text(lv, w - 48 - tw(lv, 3), h - 56, 3, A))
     return panel(w, h, "04", "QUEST LOG", "".join(b), "Contribution snake eating the contribution graph.")
 
 
