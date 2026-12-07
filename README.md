@@ -1,105 +1,35 @@
 <div align="center">
 
-<img src="assets/hero.svg" alt="Vince — Consistency." width="100%"/>
+<img src="assets/hero.svg" width="100%" alt="VINCE-OS boot screen. Vince, full-stack developer. Consistency."/>
 
-<br/>
-
-<a href="https://github.com/Vince77361?tab=repositories"><img src="https://img.shields.io/badge/Repos-18_public-7C3AED?style=for-the-badge&logo=github&logoColor=white" alt="Repos"/></a>
-<a href="https://portfolio-page-five-rose.vercel.app"><img src="https://img.shields.io/badge/Portfolio-Live-0EA5E9?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio"/></a>
-<a href="mailto:vince77361@gmail.com"><img src="https://img.shields.io/badge/Mail-Say_hi-F472B6?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
-<img src="https://komarev.com/ghpvc/?username=Vince77361&label=Profile+views&color=6366F1&style=for-the-badge" alt="Profile views"/>
+<a href="https://portfolio-page-five-rose.vercel.app"><img src="assets/btn-portfolio.svg" height="52" alt="Portfolio"/></a>&nbsp;&nbsp;
+<a href="https://github.com/Vince77361?tab=repositories"><img src="assets/btn-repos.svg" height="52" alt="Repositories"/></a>&nbsp;&nbsp;
+<a href="mailto:vince77361@gmail.com"><img src="assets/btn-mail.svg" height="52" alt="Mail"/></a>
 
 <br/><br/>
 
-**One developer. Web, mobile, desktop. Shipping a little every day.**
+<img src="assets/player.svg" width="100%" alt="Player sheet. Name: Vince. Class: full-stack developer. Motto: consistency. Since 2023. Web: Next.js, React, NestJS, Express, FastAPI, Fiber. Mobile: Flutter, React Native, Expo, SwiftUI. Desktop: Tauri, SwiftUI for macOS, Go tooling."/>
 
-</div>
+<br/><br/>
 
-<img src="assets/divider.svg" width="100%" alt=""/>
+<img src="assets/inventory.svg" width="100%" alt="Inventory (tech stack). Languages: TypeScript, JavaScript, Go, Python, Dart, Swift. Front: React, Next.js, Tailwind CSS, Flutter, Tauri. Back: Node.js, NestJS, Express, FastAPI, Fiber, Prisma, PostgreSQL, SQLite, Supabase. Tools: Git, GitHub, Vercel, Figma."/>
 
-## ✦ &nbsp;At a glance
+<br/><br/>
 
-<table>
-<tr>
-<td width="33%" valign="top" align="center">
+<img src="https://raw.githubusercontent.com/Vince77361/Vince77361/output/scoreboard.svg" width="100%" alt="High scores: contributions, streaks, commits, pull requests, repos, stars, top languages and the contribution calendar."/>
 
-### 🌐 Web
-Next.js · React<br/>
-NestJS · Express · FastAPI · Fiber
+<br/><br/>
 
-</td>
-<td width="33%" valign="top" align="center">
+<img src="https://raw.githubusercontent.com/Vince77361/Vince77361/output/quest.svg" width="100%" alt="Quest log: a snake eating the contribution graph."/>
 
-### 📱 Mobile
-Flutter · React Native<br/>
-Expo · SwiftUI
+<br/><br/>
 
-</td>
-<td width="33%" valign="top" align="center">
-
-### 🖥️ Desktop
-Tauri · SwiftUI (macOS)<br/>
-Go tooling
-
-</td>
-</tr>
-</table>
-
-<img src="assets/divider.svg" width="100%" alt=""/>
-
-## ✦ &nbsp;Tech stack
-
-<div align="center">
-
-**Languages**<br/>
-<img src="https://skillicons.dev/icons?i=ts,js,go,py,dart,swift&perline=6" alt="Languages"/>
-
-**Frontend & Mobile**<br/>
-<img src="https://skillicons.dev/icons?i=react,nextjs,tailwind,flutter,tauri&perline=5" alt="Frontend and mobile"/>
-
-**Backend & Data**<br/>
-<img src="https://skillicons.dev/icons?i=nodejs,nestjs,express,fastapi,prisma,postgres,sqlite,supabase&perline=8" alt="Backend and data"/><img src="assets/fiber.svg" width="48" height="48" alt="Fiber"/>
-
-**Tools**<br/>
-<img src="https://skillicons.dev/icons?i=git,github,vercel,figma&perline=4" alt="Tools"/>
-
-</div>
-
-<img src="assets/divider.svg" width="100%" alt=""/>
-
-## ✦ &nbsp;GitHub, in numbers
-
-<div align="center">
-
-<img height="180" src="https://github-readme-stats.vercel.app/api?username=Vince77361&show_icons=true&theme=tokyonight&hide_border=true&border_radius=14&count_private=true&include_all_commits=true" alt="GitHub stats"/>
-<img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Vince77361&layout=compact&theme=tokyonight&hide_border=true&border_radius=14&langs_count=8" alt="Top languages"/>
-
-<img src="https://streak-stats.demolab.com?user=Vince77361&theme=tokyonight&hide_border=true&border_radius=14" alt="Streak"/>
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Vince77361&theme=tokyo-night&hide_border=true&area=true&custom_title=Contribution%20activity" alt="Contribution graph" width="100%"/>
-
-</div>
-
-<img src="assets/divider.svg" width="100%" alt=""/>
-
-## ✦ &nbsp;Contribution snake
-
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Vince77361/Vince77361/output/github-snake-dark.svg"/>
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Vince77361/Vince77361/output/github-snake.svg"/>
-  <img alt="Contribution snake" src="https://raw.githubusercontent.com/Vince77361/Vince77361/output/github-snake.svg" width="100%"/>
-</picture>
-
-</div>
+<img src="assets/footer.svg" width="100%" alt="Thanks for playing! Insert coin to continue."/>
 
 <br/>
 
-<div align="center">
+<img src="https://komarev.com/ghpvc/?username=Vince77361&label=PLAYERS&color=1c7a42&style=flat-square" alt="Profile views"/>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,14,18&height=110&section=footer" width="100%" alt=""/>
-
-<sub>Consistency. — built with ♥ and a lot of commits</sub>
+<sub>Pixel art and stats drawn by <code>scripts/retro.py</code> · refreshed daily by GitHub Actions</sub>
 
 </div>

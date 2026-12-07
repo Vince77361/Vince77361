@@ -1,4 +1,4 @@
-name: Generate contribution snake
+name: Retro stats + snake
 
 on:
   schedule:
@@ -10,17 +10,27 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: retro-output
+  cancel-in-progress: true
+
 jobs:
   generate:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@v4
+
       - uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-snake.svg
-            dist/github-snake-dark.svg?palette=github-dark
+            dist/snake.svg?color_snake=#ffc23d&color_dots=#0f1d14,#124a2a,#1c7a42,#27b35e,#39ff88
+
+      - name: Draw scoreboard and quest log
+        run: python3 scripts/retro.py stats dist ${{ github.repository_owner }} dist/snake.svg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
